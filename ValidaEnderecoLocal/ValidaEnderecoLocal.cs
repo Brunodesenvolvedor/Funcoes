@@ -1,32 +1,37 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
-
-// agora preciso aprender a usar enum para diferenciar os tipos de erros, com isso, posso resolver a questão do método que faz a validação não emitir mensagens de erro.
 
 namespace Carto.Core
 {
     public static class ValidaEnderecoLocal
     {
-        public static bool ValidarEndereco(string endereco)
+        public enum StatusValidacao
+        {
+            EnderecoVazio,
+            EnderecoNaoAbsoluto,
+            Valido
+        }
+
+        // Método retorna um StatusValidação
+        public static StatusValidacao ValidarEndereco(string endereco)
         {
             bool naoVazio = EnderecoNaoVazio(endereco);
 
             if (naoVazio == false)
             {
-                return false;
-                Console.WriteLine("O endereço precisa ser absoluto (ex: C:\\pasta\\arquivo.cs) e não relativo (ex: .\\arquivo.cs).");
+                return StatusValidacao.EnderecoVazio;
             }
             else
             {
                 bool absoluto = EnderecoAbsoluto(endereco);
                 if (absoluto == true)
                 {
-                    return true;
+                    return StatusValidacao.Valido;
                 }
                 else
                 {
-                    return false;
+                    return StatusValidacao.EnderecoNaoAbsoluto;
                 }
             }
         }
